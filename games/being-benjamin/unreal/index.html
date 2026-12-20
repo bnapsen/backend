@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1b20" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:; media-src 'self' https://storage.googleapis.com; connect-src 'self' wss://nova-arcade-backend-1000121513328.us-central1.run.app"
+    />
+    <meta
+      name="description"
+      content="Join a private two-player Being Benjamin session in Spokane. Your friend hosts the full Unreal Engine game. You play in your browser."
+    />
+    <link rel="canonical" href="https://bnapsen.com/games/being-benjamin/unreal/" />
+    <meta property="og:title" content="Being Benjamin • Join a friend in Spokane" />
+    <meta property="og:image" content="https://bnapsen.com/games/being-benjamin/unreal/broadway.jpg" />
+    <meta
+      property="og:description"
+      content="Walk, drive or ride together in the Unreal Engine world. Open your invite to join from a computer."
+    />
+    <title>Join Being Benjamin · Unreal Engine | AP Advantage Player</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href="../body.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../race.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./guest.css" />
+    <script type="module" src="./guest.mjs"></script>
+  </head>
+  <body>
+    <div id="lobby">
+      <header>
+        <a href="../../../" class="brand"><b>AP</b> Advantage Player</a
+        ><a class="link" href="../">Spokane Drive <span>↗</span></a>
+      </header>
+      <main>
+        <div class="tag"><i></i> Unreal Engine &nbsp; / &nbsp; Private co-op</div>
+        <h1>Being<br /><em>Benjamin</em></h1>
+        <p class="intro">
+          Join a friend in Spokane. Walk the neighborhood, take the red sedan or ride along in the Avenger.
+        </p>
+        <form id="join">
+          <label for="name">Your name</label>
+          <input
+            id="name"
+            placeholder="Display name"
+            maxlength="20"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <label for="invite">Invite code or link</label>
+          <input
+            id="invite"
+            placeholder="XXXX-XXXX-XXXX-XXXX"
+            maxlength="180"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+          <button id="request" class="primary" disabled>Request to join <span>↗</span></button>
+          <button id="cancel" type="button" hidden>Cancel request</button>
+          <div id="message" role="status" aria-live="polite">
+            The host will see your name before letting you in.
+          </div>
+        </form>
+        <details>
+          <summary>How does this work?</summary>
+          <p>
+            The host runs Being Benjamin on their PC and shares a private invite. Open the link on a computer
+            or enter its code above. You get your own view and controls once the host lets you in.
+          </p>
+          <p>
+            Use a keyboard, mouse and a recent desktop browser. No game download is needed. The host leads the
+            story. Your host can save the co-op world on their PC. Your name and radio preferences stay in
+            this browser.
+          </p>
+          <p>Looking for a game you can start yourself? <a href="../">Start a browser drive</a>.</p>
+        </details>
+        <noscript>Enable JavaScript to join this game.</noscript>
+      </main>
+      <div class="place"><span>Spokane Valley, WA</span><strong>East Broadway</strong></div>
+      <footer>
+        <span>2 players &nbsp; / &nbsp; Keyboard + mouse &nbsp; / &nbsp; Live stream</span
+        ><a href="#credits" id="creditLink">Map credits</a>
+      </footer>
+    </div>
+    <section id="play" hidden aria-label="Guest game">
+      <header>
+        <b class="word">Being <em>Benjamin</em></b
+        ><span class="tag"><i></i> Guest</span><span id="quality"></span
+        ><button id="leave">Leave game</button>
+      </header>
+      <div id="stage">
+        <canvas
+          id="screen"
+          width="1280"
+          height="720"
+          tabindex="0"
+          aria-label="Your live Unreal Engine view. Click to take control."
+        ></canvas>
+        <div id="cover" role="status">
+          <strong id="notice">Connecting your view…</strong
+          ><span id="hint">Your host is opening the game.</span>
+        </div>
+        <div id="focusHint" hidden>Click to play &nbsp; / &nbsp; Esc releases your mouse</div>
+        <div id="toast" hidden></div>
+      </div>
+      <div class="tools">
+        <button id="take" class="primary" disabled>Take control</button>
+        <button id="full">Full screen</button>
+        <button id="helpBtn" aria-controls="help" aria-expanded="false">Controls</button>
+        <button id="motors">Car sounds</button>
+        <button id="radioBtn" disabled><span id="radioPill">Radio</span></button>
+      </div>
+      <aside class="panel" id="radio" hidden>
+        <div><small id="station"></small><strong id="title"></strong><span id="dj"></span></div>
+        <button id="prevStation" aria-label="Previous station">‹</button>
+        <button id="nextStation" aria-label="Next station">›</button>
+        <button id="listen">Play</button><button id="skip">Next song</button>
+        <input type="range" min="0" max="100" id="volume" aria-label="Radio volume" />
+        <span id="audioStatus" role="status"></span>
+      </aside>
+      <div class="keys">
+        <span><b>WASD</b> Move</span><span><b>C</b> Your car</span><span><b>F</b> Ride together</span
+        ><span><b>R</b> Regroup</span><span><b>Shift</b> Sprint / boost</span
+        ><span><b>Space</b> Jump / brake</span>
+      </div>
+      <aside class="panel" id="help" hidden>
+        <div>
+          <strong>Explore together</strong>
+          <p>
+            Click your view to play. Look with the mouse or the left and right arrows. Press Esc to release
+            the mouse or H to hide the game HUD. Press R to return to the host with your car. Stay within 1.75
+            km to avoid automatic regrouping.
+          </p>
+        </div>
+        <div>
+          <strong>Take a ride</strong>
+          <p>
+            Stand by the red sedan and press C. Stop before getting out. To ride together, stand near your
+            host’s stopped car and press F. Press F at a stop to step out.
+          </p>
+        </div>
+        <div>
+          <strong>On foot</strong>
+          <p>
+            Press E by a Broadway house door or paint shaker. Press 1 for empty hands, 2 for the bat or 3 for
+            the pistol. Use the left mouse button for an action, the right to aim and X to reload. The host
+            controls travel, menus and the story.
+          </p>
+        </div>
+      </aside>
+      <footer>
+        <span>The host saves the world. Your browser plays the radio and car effects.</span
+        ><button id="mapInfo">Map credits</button>
+      </footer>
+    </section>
+    <dialog id="credits">
+      <h2>Spokane map</h2>
+      <p>
+        ©
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer"
+          >OpenStreetMap contributors</a
+        >
+        under the
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer"
+          >Open Database License</a
+        >. Adapted building data from
+        <a
+          href="https://www.arcgis.com/home/item.html?id=7d1144379f2145939e980e5143202ff0"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Esri Community Maps Contributors, Spokane</a
+        >
+        under
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer"
+          >CC BY 4.0</a
+        >. Elevation from USGS 3DEP.
+      </p>
+      <p><a href="../LICENSES.txt" target="_blank" rel="noopener noreferrer">Font licenses</a></p>
+      <button id="ok">Close</button>
+    </dialog>
+  </body>
+</html>

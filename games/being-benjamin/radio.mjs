@@ -2,7 +2,7 @@
 const el = (id) => document.getElementById(id);
 const base = 'https://storage.googleapis.com/bnapsen-downloads-1000121513328/games/being-benjamin/radio/v1/';
 export async function receiver(saved, save, notify) {
-  const stations = await fetch('./stations.json').then((r) => r.json());
+  const stations = await fetch(new URL('./stations.json', import.meta.url)).then((r) => r.json());
   const audio = new Audio();
   audio.preload = 'none';
   const radio = saved.radio || {};

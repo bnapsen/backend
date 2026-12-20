@@ -193,6 +193,19 @@ legend,
   gap: 10px;
   text-shadow: 0 1px 6px #163239;
 }
+.unreal-link {
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 22px;
+  border: 1px solid #8bd9d09e;
+  background: #0b222ac9;
+  letter-spacing: 0.08em;
+  padding: 10px 15px;
+}
+.unreal-link:hover {
+  background: #1d474b;
+  color: var(--aqua);
+}
 .edition i {
   background: var(--aqua);
   width: 7px;
