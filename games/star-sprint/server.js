@@ -7725,7 +7725,22 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-const wss = new WebSocketServer({ server });
+// Keep the private Unreal relay on its own payload limit and connection list.
+// All prior upgrade paths still go through the original arcade server.
+const together = require('./together-rooms.js');
+const togetherHub = together.createHub();
+const togetherSockets = new WebSocketServer({ noServer: true, maxPayload: together.maxPayload, perMessageDeflate: false });
+const wss = new WebSocketServer({ noServer: true });
+server.on('upgrade', (req, socket, head) => {
+  const target = req.url === together.route ? togetherSockets : wss;
+  target.handleUpgrade(req, socket, head, (ws) => target.emit('connection', ws, req));
+});
+togetherSockets.on('connection', (socket, req) => togetherHub.attach(socket, req.headers.origin));
+server.once('close', () => {
+  togetherHub.shutdown();
+  togetherSockets.close();
+  wss.close();
+});
 const driveHub = require('./drive-rooms.js').createHub();
 
 wss.on('connection', (socket, request) => {
