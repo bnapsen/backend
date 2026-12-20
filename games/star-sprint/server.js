@@ -6458,10 +6458,15 @@ function handleShareInvite(socket, payload) {
     return;
   }
 
+  // Stale clients would otherwise publish an unsupported invitation as chess.
+  if (payload?.gameType === retiredGame) {
+    sendError(socket, 'That game is no longer available.');
+    return;
+  }
   const result = ArcadeChat.addInvite(room.game, {
     playerId: player.id,
     playerName: player.name,
-    gameType: payload?.gameType === 'being-benjamin' ? 'being-benjamin' : normalizeGameType(payload && payload.gameType),
+    gameType: normalizeGameType(payload && payload.gameType),
     roomCode: payload && payload.roomCode,
     url: payload && payload.url,
     note: payload && payload.note,
@@ -7463,7 +7468,19 @@ function tickRealtimeRooms() {
   }
 }
 
+// Do not route old room bookmarks to the default arcade socket or status page.
+const retiredGame = 'being-benjamin';
+function isRetiredRoom(url) {
+  const path = (url || '/').split(/[?#]/, 1)[0];
+  return path === '/' + retiredGame || path.startsWith('/' + retiredGame + '/');
+}
+
 const server = http.createServer(async (req, res) => {
+  if (isRetiredRoom(req.url)) {
+    res.writeHead(410, { 'Content-Length': '0' });
+    res.end();
+    return;
+  }
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       ...corsHeaders(req),
@@ -7725,35 +7742,21 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-// Keep the private Unreal relay on its own payload limit and connection list.
-// All prior upgrade paths still go through the original arcade server.
-const together = require('./together-rooms.js');
-const togetherHub = together.createHub();
-const togetherSockets = new WebSocketServer({ noServer: true, maxPayload: together.maxPayload, perMessageDeflate: false });
 const wss = new WebSocketServer({ noServer: true });
 server.on('upgrade', (req, socket, head) => {
-  const target = req.url === together.route ? togetherSockets : wss;
-  target.handleUpgrade(req, socket, head, (ws) => target.emit('connection', ws, req));
+  if (isRetiredRoom(req.url)) {
+    socket.end('HTTP/1.1 410 Gone\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
+    return;
+  }
+  wss.handleUpgrade(req, socket, head, (client) => wss.emit('connection', client, req));
 });
-togetherSockets.on('connection', (socket, req) => togetherHub.attach(socket, req.headers.origin));
-server.once('close', () => {
-  togetherHub.shutdown();
-  togetherSockets.close();
-  wss.close();
-});
-const driveHub = require('./drive-rooms.js').createHub();
+server.once('close', () => wss.close());
 
-wss.on('connection', (socket, request) => {
+wss.on('connection', (socket) => {
   socket.isAlive = true;
   socket.on('pong', () => {
     socket.isAlive = true;
   });
-
-  // Drive snapshots stay separate from the lobby, chat, wallet and other games.
-  if (request.url === '/being-benjamin/v1') {
-    driveHub.attach(socket, isAllowedHttpOrigin(request));
-    return;
-  }
 
   socket.on('message', (buffer) => {
     let payload;
@@ -7899,7 +7902,6 @@ const wsHeartbeatTimer = setInterval(() => {
 
 wss.on('close', () => {
   clearInterval(wsHeartbeatTimer);
-  driveHub.shutdown();
 });
 
 setInterval(tickRealtimeRooms, TICK_MS);

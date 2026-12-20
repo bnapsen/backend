@@ -9,7 +9,6 @@ const MAX_MESSAGE_LENGTH = 360;
 const MAX_NOTE_LENGTH = 140;
 const INVITE_TTL_MS = 4 * 60 * 60 * 1000;
 const GAME_TITLES = Object.freeze({
-  'being-benjamin': 'Being Benjamin • Spokane Drive',
   chess: 'Neon Crown Chess',
   backgammon: 'Neon Backgammon Blitz',
   'space-shooter': 'Starline Defense Co-Op',
@@ -159,10 +158,7 @@ function addInvite(game, payload) {
     };
   }
 
-  const code = sanitizeRoomCode(payload && payload.roomCode);
-  const url = gameType === 'being-benjamin'
-    ? (/^[A-HJ-NP-Z2-9]{7}$/.test(code) ? 'https://bnapsen.com/games/being-benjamin/?room=' + code : '')
-    : sanitizeUrl(payload && payload.url);
+  const url = sanitizeUrl(payload && payload.url);
   if (!url) {
     return {
       ok: false,

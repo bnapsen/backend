@@ -15,10 +15,6 @@
   const PROD_SERVER_URL = 'wss://nova-arcade-backend-1000121513328.us-central1.run.app';
   const PUBLIC_ROOM_CODE = 'ARCADECHAT';
   const GAME_LINKS = {
-    'being-benjamin': {
-      title: 'Being Benjamin • Spokane Drive',
-      path: 'games/being-benjamin/',
-    },
     chess: {
       title: 'Neon Crown Chess',
       path: 'games/star-sprint/',
@@ -2469,15 +2465,14 @@
       ui.inviteNoteInput.value = shareNote;
     }
     if (GAME_LINKS[shareGame] && shareRoom) {
-      // A drive link is an invitation to one open seat. The driver explicitly chooses Share.
-      state.pendingShare = shareGame === 'being-benjamin' ? null : {
+      state.pendingShare = {
         gameType: shareGame,
         roomCode: shareRoom,
         note: shareNote,
         url: String(query.get('shareUrl') || '').trim(),
       };
       state.autoShareDone = false;
-      if (shareGame !== 'being-benjamin' && query.get('autoShare') === '1') {
+      if (query.get('autoShare') === '1') {
         setStatus(`Invite draft loaded from ${GAME_LINKS[shareGame].title}. Opening the public lounge and sharing it now.`);
       } else {
         setStatus(`Invite draft loaded from ${GAME_LINKS[shareGame].title}. Press Share invite when you are ready.`);
