@@ -346,6 +346,17 @@ setInterval(() => {
     .join(' · ');
   frames = 0;
 }, 2000);
+function showJoin(joining, focus = true) {
+  $('choices').hidden = joining;
+  $('joinGate').hidden = !joining;
+  $('how').open = false;
+  if (focus) (joining ? $('name') : $('hostGame')).focus({ preventScroll: true });
+}
+$('friend').onclick = () => showJoin(true);
+$('ways').onclick = () => {
+  if (room) lobby('Request canceled.');
+  showJoin(false);
+};
 function form(busy) {
   $('request').hidden = busy;
   $('cancel').hidden = !busy;
@@ -457,12 +468,18 @@ $('ok').onclick = () => $('credits').close();
 $('name').value = settings.name || '';
 function applyInvite() {
   if (!location.hash || room) return;
+  if (location.hash === '#join') {
+    history.replaceState(null, '', location.pathname);
+    showJoin(true, false);
+    return;
+  }
   const code = parseCode(location.hash);
+  showJoin(true, false);
   history.replaceState(null, '', location.pathname);
   if (code) {
     $('invite').value = formatCode(code);
     message('Private invite loaded. Request to join when you’re ready.');
-  } else message('That invite looks incomplete. Paste the full link below.', true);
+  } else message('That invite looks incomplete. Paste the full link above.', true);
 }
 window.addEventListener('hashchange', applyInvite);
 applyInvite();

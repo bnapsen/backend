@@ -52,12 +52,14 @@
                         </article>
                     </div>
 
-                    <div class="cta-row">
-                        <a href="games/being-benjamin/unreal/" class="btn btn-primary">Join Being Benjamin</a>
+                    <div class="cta-row" data-bb-choice>
+                        <a href="games/being-benjamin/unreal/" class="btn btn-primary">Play Being Benjamin</a>
+                        <a href="beingbenjamin://host/" data-bb-open="host" class="btn btn-secondary">Host a game</a>
                         <a href="games/being-benjamin/" class="btn btn-secondary">Play Spokane Drive</a>
                         <a href="#games" class="btn btn-secondary">Browse Games</a>
                         <a href="arcade-lounge.html" class="btn btn-secondary">AP Lounge</a>
                         <a href="dragonfall-jungle-siege.html" class="btn btn-secondary">Dragonfall</a>
+                        <p data-bb-status hidden class="hero-text" role="status"></p>
                     </div>
 
                     <section class="home-account-card" aria-label="AP account">
@@ -114,14 +116,17 @@
 
                 <div class="games-grid">
                     <article class="game-card game-card--feature">
-                        <a href="games/being-benjamin/unreal/" aria-label="Join Being Benjamin in Unreal Engine"><img src="games/being-benjamin/unreal/broadway.jpg" alt="Being Benjamin on East Broadway in Spokane Valley"></a>
+                        <a href="games/being-benjamin/unreal/" aria-label="Play Being Benjamin in Unreal Engine"><img src="games/being-benjamin/unreal/broadway.jpg" alt="Being Benjamin on East Broadway in Spokane Valley"></a>
                         <div class="game-info">
                             <span class="level-tag level-tag--warm">1–2 players</span>
                             <h3>Being Benjamin</h3>
-                            <p>Have an invite? Join your friend in the Unreal Engine game to explore Spokane on foot or by car. You can also start a browser drive anytime.</p>
-                            <div class="spotlight-actions">
-                                <a href="games/being-benjamin/unreal/" class="btn btn-card">Join Unreal co-op</a>
+                            <p>Start the installed Unreal Engine game on your PC, invite one friend or join from another computer. Spokane Drive is also available in the browser.</p>
+                            <div class="spotlight-actions" data-bb-choice>
+                                <a href="games/being-benjamin/unreal/" class="btn btn-card">Play Being Benjamin</a>
+                                <a href="beingbenjamin://host/" data-bb-open="host" class="btn btn-card">Host a game</a>
+                                <a href="games/being-benjamin/unreal/#join" class="btn btn-card">Join a friend</a>
                                 <a href="games/being-benjamin/" class="btn btn-card">Play Spokane Drive</a>
+                                <span hidden data-bb-status role="status"></span>
                             </div>
                         </div>
                     </article>
@@ -390,6 +395,7 @@
 
     <script src="nova-auth.js?v=20260503d" defer></script>
     <script src="reviews.js?v=20260423b" defer></script>
+    <script src="games/being-benjamin/unreal/launch.js?v=162" defer></script>
     <script src="home-page.js?v=20260423b" defer></script>
     <script>
       window.addEventListener('DOMContentLoaded', function () {

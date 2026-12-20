@@ -11,21 +11,22 @@
     />
     <meta
       name="description"
-      content="Join a private two-player Being Benjamin session in Spokane. Your friend hosts the full Unreal Engine game. You play in your browser."
+      content="Play Being Benjamin solo, host a private Unreal Engine game, or join a friend in Spokane from your browser."
     />
     <link rel="canonical" href="https://bnapsen.com/games/being-benjamin/unreal/" />
-    <meta property="og:title" content="Being Benjamin • Join a friend in Spokane" />
+    <meta property="og:title" content="Being Benjamin • Play in Spokane" />
     <meta property="og:image" content="https://bnapsen.com/games/being-benjamin/unreal/broadway.jpg" />
     <meta
       property="og:description"
-      content="Walk, drive or ride together in the Unreal Engine world. Open your invite to join from a computer."
+      content="Start a game on your PC or open a private invite to explore Spokane together."
     />
-    <title>Join Being Benjamin · Unreal Engine | AP Advantage Player</title>
+    <title>Play Being Benjamin · Unreal Engine | AP Advantage Player</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="preload" href="../body.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../race.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./guest.css" />
-    <script type="module" src="./guest.mjs"></script>
+    <link rel="stylesheet" href="./guest.css?v=162" />
+    <script type="module" src="./guest.mjs?v=162"></script>
+    <script src="./launch.js?v=162" defer></script>
   </head>
   <body>
     <div id="lobby">
@@ -34,55 +35,86 @@
         ><a class="link" href="../">Spokane Drive <span>↗</span></a>
       </header>
       <main>
-        <div class="tag"><i></i> Unreal Engine &nbsp; / &nbsp; Private co-op</div>
+        <div class="tag"><i></i> Spokane &nbsp; / &nbsp; Unreal Engine 5.9</div>
         <h1>Being<br /><em>Benjamin</em></h1>
-        <p class="intro">
-          Join a friend in Spokane. Walk the neighborhood, take the red sedan or ride along in the Avenger.
-        </p>
-        <form id="join">
-          <label for="name">Your name</label>
-          <input
-            id="name"
-            placeholder="Display name"
-            maxlength="20"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          />
-          <label for="invite">Invite code or link</label>
-          <input
-            id="invite"
-            placeholder="XXXX-XXXX-XXXX-XXXX"
-            maxlength="180"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-            required
-          />
-          <button id="request" class="primary" disabled>Request to join <span>↗</span></button>
-          <button id="cancel" type="button" hidden>Cancel request</button>
-          <div id="message" role="status" aria-live="polite">
-            The host will see your name before letting you in.
+        <section id="choices" aria-label="Start a game">
+          <p class="intro">Start a private game now. You can play on your own and invite a friend anytime.</p>
+          <div class="startRow">
+            <a class="gameAction hostGame" id="hostGame" href="beingbenjamin://host/" data-bb-open="host">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                <path d="M5 4C5 2.9 6.2 2.3 7.1 2.9l13 8a1.3 1.3 0 0 1 0 2.2l-13 8C6.2 21.7 5 21.1 5 20Z" />
+              </svg>
+              Host a game
+            </a>
+            <a class="gameAction soloGame" id="soloGame" href="beingbenjamin://solo/" data-bb-open="solo"
+              >Play solo</a
+            >
           </div>
-        </form>
-        <details>
-          <summary>How does this work?</summary>
+          <p class="launchHelp" id="onPc" role="status" data-bb-status>
+            Both open the installed Windows game. Play solo uses your personal saves. Hosting uses a separate
+            save.
+          </p>
+          <button id="friend" type="button" class="gameAction joinGame" aria-controls="joinGate">
+            Join a friend <span>Enter invite ↗</span>
+          </button>
+          <p class="webOption">
+            No install? <a id="webSolo" href="../?solo=1">Play Spokane Drive in your browser ↗</a>
+          </p>
+        </section>
+        <section id="joinGate" hidden aria-label="Join a private game">
+          <button type="button" id="ways" class="back">← Other ways to play</button>
+          <h2>Join a friend</h2>
+          <form id="join">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              placeholder="Display name"
+              maxlength="20"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <label for="invite">Invite code or link</label>
+            <input
+              id="invite"
+              placeholder="XXXX-XXXX-XXXX-XXXX"
+              maxlength="180"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+            <button id="request" class="primary" disabled>Request to join <span>↗</span></button>
+            <button id="cancel" type="button" hidden>Cancel request</button>
+            <div id="message" role="status" aria-live="polite">
+              The host will see your name before letting you in.
+            </div>
+          </form>
+        </section>
+        <details id="how">
+          <summary>How to start or invite a friend</summary>
           <p>
-            The host runs Being Benjamin on their PC and shares a private invite. Open the link on a computer
-            or enter its code above. You get your own view and controls once the host lets you in.
+            <b>Host a game</b> opens the installed game on the host PC. Choose Open if your browser asks. Once
+            Spokane loads, click the game to play. No invite code is needed to start.
           </p>
           <p>
-            Use a keyboard, mouse and a recent desktop browser. No game download is needed. The host leads the
-            story. Your host can save the co-op world on their PC. Your name and radio preferences stay in
-            this browser.
+            Choose <b>Invite a friend</b>, then <b>Copy invite link</b>. Send it privately. Choose
+            <b>Let in</b> when you see your friend’s name. Keep the host PC and its browser running.
           </p>
-          <p>Looking for a game you can start yourself? <a href="../">Start a browser drive</a>.</p>
+          <p>
+            <b>Play solo</b> opens your regular save menu. If the buttons don’t open the game, double-click
+            <b>Host Being Benjamin</b> or <b>Being Benjamin Wagner</b> on the Windows desktop.
+          </p>
+          <p>
+            <b>Join a friend</b> works in a desktop browser with a keyboard and mouse. You get your own
+            character and camera. The host leads the story and saves the shared game.
+          </p>
         </details>
-        <noscript>Enable JavaScript to join this game.</noscript>
+        <noscript>Enable JavaScript to join a friend in your browser.</noscript>
       </main>
       <div class="place"><span>Spokane Valley, WA</span><strong>East Broadway</strong></div>
       <footer>
-        <span>2 players &nbsp; / &nbsp; Keyboard + mouse &nbsp; / &nbsp; Live stream</span
+        <span>1–2 players &nbsp; / &nbsp; Keyboard + mouse</span
         ><a href="#credits" id="creditLink">Map credits</a>
       </footer>
     </div>

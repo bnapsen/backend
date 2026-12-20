@@ -834,6 +834,10 @@ async function boot() {
   connection(document.body.classList.contains('overhead') ? 'Overhead view • Enable WebGL 2 for 3D.' : '');
   previous = performance.now();
   requestAnimationFrame(update);
+  if (!roomParam && new URLSearchParams(location.search).get('solo') === '1' && !$('entry').hidden) {
+    history.replaceState(null, '', location.pathname);
+    solo();
+  }
   if (roomParam) {
     try {
       ticket = sessionStorage.getItem('drive:' + roomParam) || '';
