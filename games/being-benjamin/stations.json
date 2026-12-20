@@ -1,0 +1,104 @@
+[
+  {
+    "name": "River City 97.7 FM",
+    "dj": "Eddie Miles",
+    "songs": [
+      {
+        "title": "Built to Dream",
+        "file": "ccf38c76f3c8e15f9298.mp3"
+      },
+      {
+        "title": "Borrowed Boots",
+        "file": "af3db0e02f25b65653a3.mp3"
+      },
+      {
+        "title": "When the City Says My Name",
+        "file": "fb6b74008912f3652687.mp3"
+      },
+      {
+        "title": "Paper Lantern County Fair",
+        "file": "e7321cbd37f80bba7596.mp3"
+      },
+      {
+        "title": "Neon Signal Radio",
+        "file": "aee7e170e323bdbd1394.mp3"
+      },
+      {
+        "title": "The Missing Corner",
+        "file": "8854f528582ae285a54e.mp3"
+      },
+      {
+        "title": "Don't Let the Future Get Lonely",
+        "file": "e2e152183624c11d914a.mp3"
+      }
+    ]
+  },
+  {
+    "name": "Breaks 103.5 FM",
+    "dj": "Rae Vega",
+    "songs": [
+      {
+        "title": "Courtline Fever",
+        "file": "f8ebce6814d080dc89d4.mp3"
+      },
+      {
+        "title": "Diamond Rain Afterparty",
+        "file": "3f4c7904ba69ac83f1b9.mp3"
+      },
+      {
+        "title": "Tangerine Blackbox",
+        "file": "bbf449f454ed23e216d6.mp3"
+      },
+      {
+        "title": "Silver Kitchen Heart",
+        "file": "cb597651afa466921e87.mp3"
+      },
+      {
+        "title": "Mannequin Choir",
+        "file": "c6666a73d7a93a3ef86e.mp3"
+      },
+      {
+        "title": "Ivory Heatline",
+        "file": "0c80f707aa8c0b87fc39.mp3"
+      },
+      {
+        "title": "Velvet Frequency",
+        "file": "d557f35d1dfed187c845.mp3"
+      }
+    ]
+  },
+  {
+    "name": "Night Run 88.9 FM",
+    "dj": "June Ellis",
+    "songs": [
+      {
+        "title": "The Floor Above Me",
+        "file": "19fa30bc279bba459c8b.mp3"
+      },
+      {
+        "title": "Cobalt Glassline",
+        "file": "d87e1a6f4e16842a8373.mp3"
+      },
+      {
+        "title": "Stay Away",
+        "file": "fe6dfda290afd26b8f2a.mp3"
+      },
+      {
+        "title": "Ghost in the Antenna",
+        "file": "6169b348e12a4b7909f3.mp3"
+      },
+      {
+        "title": "Velvet Avalanche",
+        "file": "6af1684f291abe72ba5e.mp3"
+      },
+      {
+        "title": "Blackout Entity",
+        "file": "b142b31dbfaa369ebf8e.mp3"
+      },
+      {
+        "title": "The Life We Didn't Live",
+        "file": "45dc293ebf4ad748ebac.mp3"
+      }
+    ]
+  }
+]

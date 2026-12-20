@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bnapsen.com/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://bnapsen.com/games/being-benjamin/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://bnapsen.com/arcade-lounge.html</loc>

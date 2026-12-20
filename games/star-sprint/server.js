@@ -6461,7 +6461,7 @@ function handleShareInvite(socket, payload) {
   const result = ArcadeChat.addInvite(room.game, {
     playerId: player.id,
     playerName: player.name,
-    gameType: normalizeGameType(payload && payload.gameType),
+    gameType: payload?.gameType === 'being-benjamin' ? 'being-benjamin' : normalizeGameType(payload && payload.gameType),
     roomCode: payload && payload.roomCode,
     url: payload && payload.url,
     note: payload && payload.note,
@@ -7726,12 +7726,19 @@ const server = http.createServer(async (req, res) => {
 });
 
 const wss = new WebSocketServer({ server });
+const driveHub = require('./drive-rooms.js').createHub();
 
-wss.on('connection', (socket) => {
+wss.on('connection', (socket, request) => {
   socket.isAlive = true;
   socket.on('pong', () => {
     socket.isAlive = true;
   });
+
+  // Drive snapshots stay separate from the lobby, chat, wallet and other games.
+  if (request.url === '/being-benjamin/v1') {
+    driveHub.attach(socket, isAllowedHttpOrigin(request));
+    return;
+  }
 
   socket.on('message', (buffer) => {
     let payload;
@@ -7877,6 +7884,7 @@ const wsHeartbeatTimer = setInterval(() => {
 
 wss.on('close', () => {
   clearInterval(wsHeartbeatTimer);
+  driveHub.shutdown();
 });
 
 setInterval(tickRealtimeRooms, TICK_MS);
